@@ -1,0 +1,107 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    background-color: #10100e;
+    color: #f5f0e6;
+  }
+
+  /* Custom sleek scrollbars */
+  ::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #10100e;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(217, 119, 6, 0.35);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(234, 179, 8, 0.55);
+  }
+}
+
+@layer components {
+  .arrakis-bg {
+    background-color: #10100e;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 20% -10%, rgba(217, 119, 6, 0.14), transparent 60%),
+      radial-gradient(ellipse 60% 45% at 85% 105%, rgba(234, 179, 8, 0.08), transparent 55%),
+      linear-gradient(rgba(217, 119, 6, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(217, 119, 6, 0.035) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+  }
+
+  .glass-panel {
+    @apply bg-[#1B1915]/75 backdrop-blur-md border border-[#D97706]/20 rounded-xl shadow-[0_8px_32px_rgba(0,0,0,0.45)];
+  }
+
+  .glass-panel-hover {
+    @apply transition-all duration-200 hover:border-[#D97706]/45 hover:bg-[#211E18]/85;
+  }
+
+  .btn-spice {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[#D97706] to-[#B45309] px-4 py-2 text-sm font-semibold text-[#10100E] shadow-spice transition-all duration-200 hover:from-[#EAB308] hover:to-[#D97706] active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-[#D97706]/30 bg-[#1B1915]/70 px-4 py-2 text-sm font-medium text-[#F5F0E6] transition-all duration-200 hover:border-[#EAB308]/60 hover:bg-[#26221C] disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-[#DC2626]/50 bg-[#DC2626]/15 px-4 py-2 text-sm font-semibold text-[#FCA5A5] transition-all duration-200 hover:bg-[#DC2626]/30 hover:text-white active:scale-[0.98] disabled:opacity-50;
+  }
+
+  .tactical-input {
+    @apply w-full rounded-lg border border-[#D97706]/25 bg-[#10100E]/80 px-3 py-2 text-sm text-[#F5F0E6] placeholder-[#B5A992]/50 focus:border-[#EAB308] focus:outline-none focus:ring-1 focus:ring-[#EAB308]/40;
+  }
+
+  .tactical-slider {
+    @apply h-1.5 w-full cursor-pointer appearance-none rounded-full bg-[#2E2921] accent-[#D97706];
+  }
+}
+
+/* Leaflet Dark Dune Override */
+.leaflet-container {
+  background: #14120e !important;
+  font-family: 'Space Grotesk', system-ui, sans-serif !important;
+}
+.leaflet-control-zoom a {
+  background: #1b1915 !important;
+  color: #f5f0e6 !important;
+  border-color: rgba(217, 119, 6, 0.35) !important;
+}
+.leaflet-control-zoom a:hover {
+  background: #2b251c !important;
+  color: #eab308 !important;
+}
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: #1b1915 !important;
+  color: #f5f0e6 !important;
+  border: 1px solid rgba(217, 119, 6, 0.4) !important;
+}
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.9;
+  }
+  70% {
+    transform: scale(1.18);
+    opacity: 0.2;
+  }
+  100% {
+    transform: scale(0.92);
+    opacity: 0.9;
+  }
+}
+.animate-pulse-ring {
+  animation: pulse-ring 2.6s ease-in-out infinite;
+}
